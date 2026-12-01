@@ -19,72 +19,80 @@
   if (!tiktok && !insta) return;
 
   const go = () => {
-    // New windows are blocked in the app: open everything in the same view.
-    document.querySelectorAll('a[target="_blank"]').forEach((a) => a.removeAttribute("target"));
-    // Open WhatsApp straight in the app instead of through wa.me.
-    document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {
-      const u = new URL(a.href);
-      a.href = "whatsapp://send?phone=" + u.pathname.slice(1) + (u.searchParams.get("text") ? "&text=" + encodeURIComponent(u.searchParams.get("text")) : "");
-    });
+    const lang = (document.documentElement.lang || "nl").slice(0, 2);
+    const W = {
+      nl: { bar: "Werkt een knop niet? Tik op ••• rechtsboven en kies Openen in browser. Of WhatsApp ons:",
+            waT: "Stuur ons een WhatsApp", waP: "TikTok laat WhatsApp hier niet openen. Kopieer ons nummer en stuur een bericht in WhatsApp.",
+            num: "Kopieer nummer", msg: "Kopieer bericht", linkT: "Open dit in je browser",
+            linkP: "TikTok laat deze pagina hier niet openen. Kopieer de link en plak hem in Safari of Chrome. Of tik op ••• rechtsboven en kies Openen in browser.",
+            link: "Kopieer link", ok: "Gekopieerd", close: "Sluiten" },
+      en: { bar: "A button not working? Tap ••• at the top right and choose Open in browser. Or WhatsApp us:",
+            waT: "Send us a WhatsApp", waP: "TikTok doesn't let WhatsApp open here. Copy our number and send a message in WhatsApp.",
+            num: "Copy number", msg: "Copy message", linkT: "Open this in your browser",
+            linkP: "TikTok doesn't let this page open here. Copy the link and paste it in Safari or Chrome. Or tap ••• at the top right and choose Open in browser.",
+            link: "Copy link", ok: "Copied", close: "Close" },
+      ar: { bar: "هل لا يعمل زر؟ اضغط على ••• في الأعلى واختر الفتح في المتصفح. أو راسلنا على واتساب:",
+            waT: "راسلنا على واتساب", waP: "تيك توك لا يسمح بفتح واتساب هنا. انسخ رقمنا وأرسل رسالة في واتساب.",
+            num: "نسخ الرقم", msg: "نسخ الرسالة", linkT: "افتح هذا في المتصفح",
+            linkP: "تيك توك لا يسمح بفتح هذه الصفحة هنا. انسخ الرابط والصقه في Safari أو Chrome، أو اضغط على ••• في الأعلى واختر الفتح في المتصفح.",
+            link: "نسخ الرابط", ok: "تم النسخ", close: "إغلاق" }
+    };
+    const w = () => W[(document.documentElement.lang || "nl").slice(0, 2)] || W.nl;
 
-    // TikTok blocks opening other pages. Show them in a viewer on this page instead.
-    const T = {
-      nl: ["Sluiten", "Kopieer link", "Gekopieerd", "Werkt dit niet? Kopieer de link en open hem in je browser."],
-      en: ["Close", "Copy link", "Copied", "Not working? Copy the link and open it in your browser."],
-      ar: ["إغلاق", "نسخ الرابط", "تم النسخ", "لا يعمل؟ انسخ الرابط وافتحه في المتصفح."]
+    const bar = document.createElement("div");
+    bar.setAttribute("role", "note");
+    bar.style.cssText = "position:relative;z-index:999;background:#11131A;color:#fff;font:14px/1.4 Inter,system-ui,sans-serif;padding:10px 14px;text-align:center";
+    bar.innerHTML = (W[lang] || W.nl).bar + ' <b dir="ltr" style="white-space:nowrap">06 15 82 10 23</b>';
+    document.body.prepend(bar);
+
+    const copy = async (text, b, label) => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+      if (!ok) { const i = document.createElement("textarea"); i.value = text; i.setAttribute("readonly", ""); i.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(i); i.select(); i.setSelectionRange(0, 99999); try { ok = document.execCommand("copy"); } catch (e) {} i.remove(); }
+      b.textContent = ok ? w().ok : text; setTimeout(() => (b.textContent = label), 2500);
     };
-    const t = () => T[(document.documentElement.lang || "nl").slice(0, 2)] || T.nl;
-    const ov = document.createElement("div");
-    ov.hidden = true;
-    ov.style.cssText = "position:fixed;inset:0;z-index:10000;background:#fff;display:flex;flex-direction:column";
-    ov.innerHTML = '<div style="display:flex;gap:8px;align-items:center;padding:8px 10px;background:#11131A;color:#fff;font:14px/1.3 Inter,system-ui,sans-serif">' +
-      '<button type="button" data-x style="min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#fff;color:#11131A;font:600 14px Inter,sans-serif"></button>' +
-      '<span data-u dir="ltr" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.8"></span>' +
-      '<button type="button" data-c style="min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#2340F0;color:#fff;font:600 14px Inter,sans-serif"></button></div>' +
-      '<iframe title="Website" style="flex:1;width:100%;border:0"></iframe>' +
-      '<p data-h style="margin:0;padding:8px 12px;font:13px/1.4 Inter,system-ui,sans-serif;color:#474B5C;background:#F5F7FC;text-align:center"></p>';
-    document.body.appendChild(ov);
-    const fr = ov.querySelector("iframe");
-    let cur = "";
-    const close = () => { ov.hidden = true; fr.src = "about:blank"; document.documentElement.style.overflow = ""; };
-    ov.querySelector("[data-x]").onclick = close;
-    ov.querySelector("[data-c]").onclick = async (ev) => {
-      const b = ev.currentTarget;
-      try { await navigator.clipboard.writeText(cur); }
-      catch (e) { const i = document.createElement("textarea"); i.value = cur; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); } catch (e2) {} i.remove(); }
-      b.textContent = t()[2]; setTimeout(() => (b.textContent = t()[1]), 2000);
+    const btn = "display:block;width:100%;min-height:48px;margin-top:10px;border-radius:12px;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;";
+    const sheet = document.createElement("div");
+    sheet.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(17,19,26,.55);display:none;align-items:flex-end;justify-content:center";
+    sheet.innerHTML = '<div role="dialog" aria-modal="true" style="background:#fff;color:#11131A;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));font:16px/1.5 Inter,system-ui,sans-serif">' +
+      '<h2 data-t style="margin:0 0 6px;font:700 22px/1.2 Inter,system-ui,sans-serif"></h2><p data-p style="margin:0 0 6px;color:#474B5C"></p>' +
+      '<p data-v dir="ltr" style="margin:10px 0 0;padding:12px;border-radius:12px;background:#F5F7FC;font-weight:600;overflow-wrap:anywhere;text-align:center"></p>' +
+      '<button type="button" data-a style="' + btn + 'border:0;background:#2340F0;color:#fff"></button>' +
+      '<button type="button" data-b style="' + btn + 'border:1px solid #E6E8F0;background:#fff;color:#11131A"></button>' +
+      '<button type="button" data-x style="' + btn + 'border:0;background:transparent;color:#474B5C"></button></div>';
+    document.body.appendChild(sheet);
+    const $ = (q) => sheet.querySelector(q);
+    const hide = () => { sheet.style.display = "none"; };
+    $("[data-x]").onclick = hide;
+    sheet.addEventListener("click", (e) => { if (e.target === sheet) hide(); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    const open = (cfg) => {
+      $("[data-t]").textContent = cfg.t; $("[data-p]").textContent = cfg.p; $("[data-v]").textContent = cfg.v;
+      const a = $("[data-a]"), b = $("[data-b]");
+      a.textContent = cfg.aL; a.onclick = () => copy(cfg.aV, a, cfg.aL);
+      b.style.display = cfg.bL ? "block" : "none"; if (cfg.bL) { b.textContent = cfg.bL; b.onclick = () => copy(cfg.bV, b, cfg.bL); }
+      $("[data-x]").textContent = w().close;
+      sheet.style.display = "flex";
+      a.focus();
     };
+
     document.addEventListener("click", (e) => {
       const a = e.target.closest("a[href]");
       if (!a || !/^https?:/.test(a.href)) return;
       const u = new URL(a.href);
-      if (u.hostname === "wa.me" || u.hostname.endsWith("tiktok.com")) return;
+      if (u.hostname.endsWith("tiktok.com")) return;
       if (u.origin === location.origin && u.pathname === location.pathname) return;
       e.preventDefault();
-      cur = u.href;
-      const w = t();
-      ov.querySelector("[data-x]").textContent = w[0];
-      ov.querySelector("[data-c]").textContent = w[1];
-      ov.querySelector("[data-h]").textContent = w[3];
-      ov.querySelector("[data-u]").textContent = u.host + u.pathname;
-      fr.src = u.href;
-      ov.hidden = false;
-      document.documentElement.style.overflow = "hidden";
-      try { if (window.umami) umami.track("In-app viewer", { url: u.host + u.pathname }); } catch (e3) {}
-    });
-    addEventListener("keydown", (e) => { if (e.key === "Escape" && !ov.hidden) close(); });
-    const lang = document.documentElement.lang || "nl";
-    const msg = {
-      nl: ["Werkt een knop niet? Tik op ••• rechtsboven en kies Openen in browser.", "Of WhatsApp ons:"],
-      en: ["A button not working? Tap ••• at the top right and choose Open in browser.", "Or WhatsApp us:"],
-      ar: ["هل لا يعمل زر؟ اضغط على ••• في الأعلى واختر الفتح في المتصفح.", "أو راسلنا على واتساب:"]
-    }[lang.slice(0, 2)] || null;
-    if (!msg) return;
-    const bar = document.createElement("div");
-    bar.setAttribute("role", "note");
-    bar.style.cssText = "position:relative;z-index:999;background:#11131A;color:#fff;font:14px/1.4 Inter,system-ui,sans-serif;padding:10px 14px;text-align:center";
-    bar.innerHTML = msg[0] + ' <span style="white-space:nowrap">' + msg[1] + ' <b dir="ltr">06 15 82 10 23</b></span>';
-    document.body.prepend(bar);
+      const x = w();
+      if (u.hostname === "wa.me") {
+        const text = u.searchParams.get("text") || "";
+        open({ t: x.waT, p: x.waP, v: "06 15 82 10 23", aL: x.num, aV: "+31615821023", bL: text ? x.msg : "", bV: text });
+        try { if (window.umami) umami.track("WhatsApp klik (TikTok app)"); } catch (e2) {}
+      } else {
+        open({ t: x.linkT, p: x.linkP, v: u.host + u.pathname, aL: x.link, aV: u.href });
+        try { if (window.umami) umami.track("Link geblokkeerd (TikTok app)", { url: u.host + u.pathname }); } catch (e2) {}
+      }
+    }, true);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(go, 50));
   else setTimeout(go, 50);
