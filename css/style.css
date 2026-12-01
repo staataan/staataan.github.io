@@ -131,6 +131,7 @@ p { margin: 0; }
 .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
 .person { background: #fff; border-radius: 20px; padding: 28px; display: flex; gap: 20px; align-items: flex-start; }
 .avatar { flex: 0 0 88px; height: 88px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 800; font-size: 30px; }
+img.avatar { object-fit: cover; width: 88px; height: 88px; }
 .person h3 { font-size: 21px; }
 .role { margin: 2px 0 10px; font-weight: 600; font-size: 15px; }
 .person p:not(.role) { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
