@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
-<script>try{var q=new URLSearchParams(location.search).get("notrack");if(q==="1")localStorage.setItem("umami.disabled","1");if(q==="0")localStorage.removeItem("umami.disabled");}catch(e){}</script>
+<script>try{var q=new URLSearchParams(window.__kkq||location.search).get("notrack");if(q==="1")localStorage.setItem("umami.disabled","1");if(q==="0")localStorage.removeItem("umami.disabled");}catch(e){}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="243e803c-38e9-4cc0-a07d-809068240fcc" data-domains="klikklaar.github.io"></script>
 <style>
 @font-face { font-family: "Cardo"; src: url("../fonts/Cardo-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
@@ -362,7 +362,7 @@ html[lang="ar"] h2, html[lang="ar"] .to, html[lang="ar"] .thanks p { font-style:
     ar: { envTo:"إلى ضيوفنا الأعزاء", pick:"اختر تصميماً", offerTitle:"هذا مثال فقط", offerText:"اختر تصميماً من الأسفل وسنصممه لكم بالكامل: بأسمائكم وصوركم وألوانكم ولغاتكم. تحصلون على رابط واحد تشاركونه عبر واتساب.", f1:"صوركم", f2:"ألوانكم", f3:"موسيقى", f4:"5 لغات", f5:"تأكيد الحضور", want:"أريد هذه الدعوة", galTitle:"لحظاتنا", phMain:"أجمل صورة لكم", galNote:"هنا تُعرض صوركم: من الخطوبة أو صوركم معاً أو مع العائلة. ويمكن إضافة فيديو أيضاً.", to:"دعوة خاصة لك", open:"افتح الدعوة", kicker:"سنتزوّج", lead:"بكل حب ندعوك لمشاركتنا فرحة يومنا الكبير.", day:"السبت", month:"يونيو", days:"يوم", hours:"ساعة", mins:"دقيقة", secs:"ثانية", progTitle:"البرنامج", p1:"الاستقبال", p1s:"ترحيب بالشاي والحلويات", p2:"مراسم الزفاف", p2s:"اللحظة التي ننتظرها", p3:"العشاء", p3s:"عشاء مع العائلة والأصدقاء", p4:"الحفلة والرقص", p4s:"دبكة حتى وقت متأخر", locTitle:"المكان", route:"عرض الطريق", cal:"أضف إلى التقويم", rsvpTitle:"هل ستحضر؟", deadline:"يرجى إبلاغنا قبل 1 مايو 2027.", name:"اسمك", yes:"نعم، سأحضر", no:"للأسف لا", people:"كم شخصاً؟", note:"رسالة للعروسين (اختياري)", send:"إرسال", thanks:"شكراً! وصلنا ردّك.", demoSent:"هذه نسخة تجريبية، لم يُرسل شيء.", made:"صُممت هذه الدعوة بواسطة", demo:"نسخة تجريبية · لانا وآرام شخصيات خيالية", needName:"يرجى كتابة اسمك" }
   };
   let lang = "nl";
-  try { const q = new URLSearchParams(location.search).get("lang"); if (T[q]) lang = q; } catch (_) {}
+  try { const q = new URLSearchParams(window.__kkq||location.search).get("lang"); if (T[q]) lang = q; } catch (_) {}
   function setLang(l) {
     lang = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
     document.querySelectorAll("[data-t]").forEach((el) => { const v = T[l][el.dataset.t]; if (v) el.textContent = v; });
@@ -375,7 +375,7 @@ html[lang="ar"] h2, html[lang="ar"] .to, html[lang="ar"] .thanks p { font-style:
   // designs
   const DESIGNS = { smaragd: { name: "Smaragd", bg: "#0d2f29" }, bordeaux: { name: "Bordeaux", bg: "#4a1424" }, nachtblauw: { name: "Nachtblauw", bg: "#13203b" }, zwart: { name: "Zwart & goud", bg: "#151515" } };
   let design = "smaragd";
-  try { const q = new URLSearchParams(location.search).get("design"); if (DESIGNS[q]) design = q; } catch (_) {}
+  try { const q = new URLSearchParams(window.__kkq||location.search).get("design"); if (DESIGNS[q]) design = q; } catch (_) {}
   function setDesign(d) {
     design = d;
     if (d === "smaragd") document.documentElement.removeAttribute("data-design"); else document.documentElement.setAttribute("data-design", d);
@@ -403,7 +403,7 @@ html[lang="ar"] h2, html[lang="ar"] .to, html[lang="ar"] .thanks p { font-style:
   }
   env.addEventListener("click", open);
   document.getElementById("openBtn").addEventListener("click", open);
-  if (new URLSearchParams(location.search).has("open")) { intro.classList.add("gone"); document.body.classList.remove("locked"); document.getElementById("main").classList.add("shown"); opened = true; }
+  if (new URLSearchParams(window.__kkq||location.search).has("open")) { intro.classList.add("gone"); document.body.classList.remove("locked"); document.getElementById("main").classList.add("shown"); opened = true; }
 
   // countdown
   const target = new Date("2027-06-19T18:30:00+02:00").getTime();
