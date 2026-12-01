@@ -91,7 +91,7 @@ body.locked { overflow: hidden; height: 100vh; }
 .env-flap { z-index: 4; clip-path: polygon(0 0, 100% 0, 50% 58%); background: repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 2px, transparent 2px 5px), linear-gradient(180deg, var(--flap-1), var(--flap-2)); transform-origin: 50% 0; border-radius: 6px 6px 0 0; will-change: transform; }
 .seal { position: absolute; left: 50%; top: 52%; z-index: 5; width: 76px; height: 76px; margin: -38px 0 0 -38px; display: grid; place-items: center; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
 .seal svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.seal .seal-txt { position: relative; display: grid; justify-items: center; font: 400 22px/1 var(--script); color: #fff8e6; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.seal .seal-txt { position: relative; display: grid; justify-items: center; font: italic 400 21px/1 var(--serif); color: #fff8e6; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
 .seal .seal-txt i { font-style: normal; font-size: 9px; line-height: 1; margin-top: 2px; opacity: .9; }
 
 /* opening: seal lifts off, flap folds back, card slides out, envelope drops away, card grows into the invite */
@@ -212,7 +212,7 @@ footer a { color: var(--gold-2); }
 
 html[lang="ar"] body { --serif: "Geeza Pro", "Noto Naskh Arabic", "Amiri", "FreeSerif", "Times New Roman", serif; --sans: "Geeza Pro", "Noto Sans Arabic", "Segoe UI", "DejaVu Sans", sans-serif; }
 html[lang="ar"] .kicker, html[lang="ar"] .date span { letter-spacing: 0; }
-html[lang="ar"] .env-card .card-names, html[lang="ar"] .seal-txt { font-family: var(--script); }
+html[lang="ar"] .env-card .card-names { font-family: var(--script); }
 html[lang="ar"] .to, html[lang="ar"] .env-to { font-family: var(--serif); }
 html[lang="ar"] .to { font-size: 24px; }
 html[lang="ar"] .env-to { font-size: 16px; }
