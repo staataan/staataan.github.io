@@ -2,7 +2,7 @@
 
 Website van Staat Aan: websites voor kleine bedrijven en digitale uitnodigingen, uit Rotterdam.
 
-Gemaakt door Darvan Suleiman en Hasan Haj Taha. Live op https://klikklaar.github.io
+Gemaakt door Darvan Suleiman en Hasan Haj Taha. Live op https://staataan.github.io
 
 - `index.html`: homepage
 - `demo/uitnodiging/`: demo van een digitale trouwuitnodiging
