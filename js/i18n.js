@@ -1,12 +1,12 @@
-/* Klikklaar: NL (default), EN, AR. Translates text nodes, a few attributes and WhatsApp messages. */
+/* Staat Aan: NL (default), EN, AR. Translates text nodes, a few attributes and WhatsApp messages. */
 (() => {
   const T = {
     en: {
-      "__title": "Klikklaar | Affordable website in Rotterdam, from €350",
-      "__desc": "Klikklaar builds websites for small businesses from €350 and digital wedding invitations from €75. Fixed price, free preview and online within a week.",
+      "__title": "Staat Aan | Affordable website in Rotterdam, from €350",
+      "__desc": "Staat Aan builds websites for small businesses from €350 and digital wedding invitations from €75. Fixed price, free preview and online within a week.",
       "Ga naar de inhoud": "Skip to content",
       "Hoofdmenu": "Main menu",
-      "Klikklaar, naar boven": "Klikklaar, back to top",
+      "Staat Aan, naar boven": "Staat Aan, back to top",
       "Taal": "Language",
       "Websites": "Websites",
       "Uitnodigingen": "Invitations",
@@ -15,8 +15,8 @@
       "Over ons": "About us",
       "WhatsApp ons": "WhatsApp us",
       "Webdesign uit Rotterdam": "Web design from Rotterdam",
-      "Jouw website,": "Your website,",
-      "klikklaar in één week.": "ready in one week.",
+      "Jouw website": "Your website",
+      "staat aan in één week.": "is live in one week.",
       "Wij zijn Darvan en Hasan. We maken websites voor kleine bedrijven en digitale uitnodigingen voor je bruiloft. Vaste prijs, snel klaar en je hebt altijd direct contact met ons.": "We are Darvan and Hasan. We build websites for small businesses and digital invitations for your wedding. Fixed price, done fast, and you always talk to us directly.",
       "Vraag een gratis voorbeeld": "Ask for a free preview",
       "Bekijk prijzen": "See prices",
@@ -101,7 +101,7 @@
       "We maken een eerste ontwerp en een vaste prijs. Pas als je blij bent, begin je.": "We make a first design and a fixed price. You only start when you are happy.",
       "Wij bouwen": "We build",
       "Je betaalt de helft bij de start. Wij passen aan tot alles klopt.": "You pay half at the start. We make changes until everything is right.",
-      "Klikklaar online": "Online and ready",
+      "Je site staat aan": "Your site is live",
       "Na de tweede helft zetten we je site live. Klaar om te delen.": "After the second half we put your site live. Ready to share.",
       "Wie zijn wij?": "Who are we?",
       "Twee developers uit de regio Rotterdam. Je praat altijd direct met de mensen die je website maken.": "Two developers from the Rotterdam area. You always talk directly to the people who build your website.",
@@ -129,19 +129,19 @@
       "Stuur een WhatsApp": "Send a WhatsApp",
       "webdesign uit Rotterdam": "web design from Rotterdam",
       /* WhatsApp messages */
-      "Hoi Klikklaar, ik heb een vraag.": "Hi Klikklaar, I have a question.",
-      "Hoi Klikklaar, ik wil graag een gratis voorbeeld.": "Hi Klikklaar, I would like a free preview.",
-      "Hoi Klikklaar, ik heb interesse in een one-page website.": "Hi Klikklaar, I am interested in a one-page website.",
-      "Hoi Klikklaar, ik heb interesse in een website tot 5 pagina's.": "Hi Klikklaar, I am interested in a website up to 5 pages.",
-      "Hoi Klikklaar, ik heb een Shopify-klus.": "Hi Klikklaar, I have a Shopify job.",
-      "Hoi Klikklaar, ik wil graag beginnen.": "Hi Klikklaar, I would like to get started."
+      "Hoi Staat Aan, ik heb een vraag.": "Hi Staat Aan, I have a question.",
+      "Hoi Staat Aan, ik wil graag een gratis voorbeeld.": "Hi Staat Aan, I would like a free preview.",
+      "Hoi Staat Aan, ik heb interesse in een one-page website.": "Hi Staat Aan, I am interested in a one-page website.",
+      "Hoi Staat Aan, ik heb interesse in een website tot 5 pagina's.": "Hi Staat Aan, I am interested in a website up to 5 pages.",
+      "Hoi Staat Aan, ik heb een Shopify-klus.": "Hi Staat Aan, I have a Shopify job.",
+      "Hoi Staat Aan, ik wil graag beginnen.": "Hi Staat Aan, I would like to get started."
     },
     ar: {
-      "__title": "كليكلار | تصميم مواقع بسعر مناسب في روتردام، ابتداءً من 350 يورو",
-      "__desc": "كليكلار يصمم مواقع للشركات الصغيرة ابتداءً من 350 يورو ودعوات زفاف رقمية ابتداءً من 75 يورو. سعر ثابت، تصميم أولي مجاني، وموقعك جاهز خلال أسبوع.",
+      "__title": "Staat Aan | تصميم مواقع بسعر مناسب في روتردام، ابتداءً من 350 يورو",
+      "__desc": "Staat Aan يصمم مواقع للشركات الصغيرة ابتداءً من 350 يورو ودعوات زفاف رقمية ابتداءً من 75 يورو. سعر ثابت، تصميم أولي مجاني، وموقعك جاهز خلال أسبوع.",
       "Ga naar de inhoud": "انتقل إلى المحتوى",
       "Hoofdmenu": "القائمة الرئيسية",
-      "Klikklaar, naar boven": "كليكلار، العودة للأعلى",
+      "Staat Aan, naar boven": "Staat Aan، العودة للأعلى",
       "Taal": "اللغة",
       "Websites": "المواقع",
       "Uitnodigingen": "الدعوات",
@@ -150,8 +150,8 @@
       "Over ons": "من نحن",
       "WhatsApp ons": "راسلنا على واتساب",
       "Webdesign uit Rotterdam": "تصميم مواقع من روتردام",
-      "Jouw website,": "موقعك الإلكتروني،",
-      "klikklaar in één week.": "جاهز خلال أسبوع واحد.",
+      "Jouw website": "موقعك الإلكتروني",
+      "staat aan in één week.": "يعمل خلال أسبوع واحد.",
       "Wij zijn Darvan en Hasan. We maken websites voor kleine bedrijven en digitale uitnodigingen voor je bruiloft. Vaste prijs, snel klaar en je hebt altijd direct contact met ons.": "نحن دارفان وحسن. نصمم مواقع للشركات الصغيرة ودعوات رقمية لحفل زفافك. سعر ثابت، تنفيذ سريع، وتتواصل معنا مباشرة دائماً.",
       "Vraag een gratis voorbeeld": "اطلب تصميماً أولياً مجاناً",
       "Bekijk prijzen": "شاهد الأسعار",
@@ -236,7 +236,7 @@
       "We maken een eerste ontwerp en een vaste prijs. Pas als je blij bent, begin je.": "نصمم لك تصميماً أولياً ونعطيك سعراً ثابتاً. تبدأ فقط عندما تكون راضياً.",
       "Wij bouwen": "نحن نبني",
       "Je betaalt de helft bij de start. Wij passen aan tot alles klopt.": "تدفع النصف عند البدء، ونعدّل حتى يصبح كل شيء صحيحاً.",
-      "Klikklaar online": "موقعك جاهز",
+      "Je site staat aan": "موقعك جاهز",
       "Na de tweede helft zetten we je site live. Klaar om te delen.": "بعد دفع النصف الثاني ننشر موقعك. جاهز للمشاركة.",
       "Wie zijn wij?": "من نحن؟",
       "Twee developers uit de regio Rotterdam. Je praat altijd direct met de mensen die je website maken.": "مبرمجان من منطقة روتردام. تتحدث دائماً مباشرة مع من يصمم موقعك.",
@@ -265,14 +265,14 @@
       "Stuur ons een berichtje. Het eerste ontwerp is gratis en je zit nergens aan vast.": "أرسل لنا رسالة. التصميم الأول مجاني ولا يوجد أي التزام.",
       "Stuur een WhatsApp": "أرسل رسالة واتساب",
       "webdesign uit Rotterdam": "تصميم مواقع من روتردام",
-      "© 2026 Klikklaar": "© 2026 كليكلار",
+      "© 2026 Staat Aan": "© 2026 Staat Aan",
       /* WhatsApp messages */
-      "Hoi Klikklaar, ik heb een vraag.": "مرحباً كليكلار، لدي سؤال.",
-      "Hoi Klikklaar, ik wil graag een gratis voorbeeld.": "مرحباً كليكلار، أريد تصميماً أولياً مجاناً.",
-      "Hoi Klikklaar, ik heb interesse in een one-page website.": "مرحباً كليكلار، أنا مهتم بموقع من صفحة واحدة.",
-      "Hoi Klikklaar, ik heb interesse in een website tot 5 pagina's.": "مرحباً كليكلار، أنا مهتم بموقع حتى 5 صفحات.",
-      "Hoi Klikklaar, ik heb een Shopify-klus.": "مرحباً كليكلار، لدي مهمة على Shopify.",
-      "Hoi Klikklaar, ik wil graag beginnen.": "مرحباً كليكلار، أريد أن أبدأ."
+      "Hoi Staat Aan, ik heb een vraag.": "مرحباً Staat Aan، لدي سؤال.",
+      "Hoi Staat Aan, ik wil graag een gratis voorbeeld.": "مرحباً Staat Aan، أريد تصميماً أولياً مجاناً.",
+      "Hoi Staat Aan, ik heb interesse in een one-page website.": "مرحباً Staat Aan، أنا مهتم بموقع من صفحة واحدة.",
+      "Hoi Staat Aan, ik heb interesse in een website tot 5 pagina's.": "مرحباً Staat Aan، أنا مهتم بموقع حتى 5 صفحات.",
+      "Hoi Staat Aan, ik heb een Shopify-klus.": "مرحباً Staat Aan، لدي مهمة على Shopify.",
+      "Hoi Staat Aan, ik wil graag beginnen.": "مرحباً Staat Aan، أريد أن أبدأ."
     }
   };
 

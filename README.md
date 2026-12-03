@@ -1,6 +1,6 @@
-# Klikklaar
+# Staat Aan
 
-Website van Klikklaar: websites voor kleine bedrijven en digitale uitnodigingen, uit Rotterdam.
+Website van Staat Aan: websites voor kleine bedrijven en digitale uitnodigingen, uit Rotterdam.
 
 Gemaakt door Darvan Suleiman en Hasan Haj Taha. Live op https://klikklaar.github.io
 

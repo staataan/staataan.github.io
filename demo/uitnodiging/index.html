@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lana &amp; Aram · Demo trouwuitnodiging</title>
-<meta name="description" content="Demo van een digitale trouwuitnodiging, gemaakt door Klikklaar. Lana en Aram zijn verzonnen.">
+<meta name="description" content="Demo van een digitale trouwuitnodiging, gemaakt door Staat Aan. Lana en Aram zijn verzonnen.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d2f29">
 <meta property="og:title" content="Lana & Aram gaan trouwen (demo)">
-<meta property="og:description" content="Voorbeeld van een digitale trouwuitnodiging door Klikklaar">
+<meta property="og:description" content="Voorbeeld van een digitale trouwuitnodiging door Staat Aan">
 <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -348,7 +348,7 @@ html[lang="ar"] h2, html[lang="ar"] .to, html[lang="ar"] .thanks p { font-style:
 </main>
 
 <footer>
-  <span data-t="made">Deze uitnodiging is gemaakt door</span> <a href="https://klikklaar.github.io/#bruiloft">Klikklaar</a><br>
+  <span data-t="made">Deze uitnodiging is gemaakt door</span> <a href="https://klikklaar.github.io/#bruiloft">Staat Aan</a><br>
   <span class="demo-note" data-t="demo">Demo · Lana en Aram zijn verzonnen</span>
 </footer>
 
@@ -382,7 +382,7 @@ html[lang="ar"] h2, html[lang="ar"] .to, html[lang="ar"] .thanks p { font-style:
     document.querySelectorAll(".swatch").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === d)));
     document.getElementById("designName").textContent = DESIGNS[d].name;
     document.querySelector('meta[name="theme-color"]').setAttribute("content", DESIGNS[d].bg);
-    const msg = "Hoi Klikklaar, ik wil een digitale trouwuitnodiging in het ontwerp " + DESIGNS[d].name + ".";
+    const msg = "Hoi Staat Aan, ik wil een digitale trouwuitnodiging in het ontwerp " + DESIGNS[d].name + ".";
     document.getElementById("wantBtn").href = "https://wa.me/31615821023?text=" + encodeURIComponent(msg);
     try { const u = new URL(location.href); u.searchParams.set("design", d); history.replaceState(null, "", u); } catch (_) {}
   }
@@ -420,7 +420,7 @@ html[lang="ar"] h2, html[lang="ar"] .to, html[lang="ar"] .thanks p { font-style:
 
   // add to calendar (.ics)
   document.getElementById("calBtn").addEventListener("click", () => {
-    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//klikklaar//demo//NL","BEGIN:VEVENT","UID:demo-lana-aram@klikklaar","DTSTAMP:20261124T120000Z","DTSTART:20270619T153000Z","DTEND:20270619T220000Z","SUMMARY:Bruiloft Lana & Aram (demo)","LOCATION:Feestzaal De Sterren\\, Voorbeeldstraat 1\\, Rotterdam","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//staataan//demo//NL","BEGIN:VEVENT","UID:demo-lana-aram@staataan","DTSTAMP:20261124T120000Z","DTSTART:20270619T153000Z","DTEND:20270619T220000Z","SUMMARY:Bruiloft Lana & Aram (demo)","LOCATION:Feestzaal De Sterren\\, Voorbeeldstraat 1\\, Rotterdam","END:VEVENT","END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
     a.download = "bruiloft-lana-aram.ics"; a.click();

@@ -47,7 +47,7 @@ p { margin: 0; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .wordmark { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -0.04em; line-height: 1; }
 .wordmark .a { color: var(--ink); }
-.wordmark .b { color: var(--blue); }
+.wordmark .b { color: var(--blue); margin-inline-start: 0.2em; }
 .nav-links { display: flex; align-items: center; gap: 24px; font-size: 15px; font-weight: 500; }
 .nav-links a:not(.btn) { color: var(--ink); text-decoration: none; }
 .nav-links a:not(.btn):hover { color: var(--blue); }
